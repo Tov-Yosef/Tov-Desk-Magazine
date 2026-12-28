@@ -1,0 +1,18 @@
+{
+  "id": "tovdesk-magazine-advertisers",
+  "name": "Recurring Print Advertisers",
+  "version": "1.0.0",
+  "description": "Manage recurring sponsor/advertiser slots and reorder them across print magazine editions.",
+  "requires": {
+    "tovdesk": ">=1.0.0",
+    "tovdesk-magazine": ">=1.0.0"
+  },
+  "wp": {
+    "entry": "wp/plugin.php",
+    "migrations": "wp/migrations",
+    "restNamespaces": ["tovdesk-magazine/v1"]
+  },
+  "settings": {
+    "schema": "settings.schema.json"
+  }
+}

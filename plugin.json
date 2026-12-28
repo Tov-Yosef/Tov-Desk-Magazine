@@ -1,0 +1,46 @@
+{
+  "id": "tovdesk-magazine",
+  "name": "Tov-Desk Magazine",
+  "version": "1.0.0",
+  "description": "Web-to-print magazine studio, pagination engine, print_issue taxonomy, and public print archive route for Tov-Desk.",
+  "requires": {
+    "tovdesk": ">=1.0.0"
+  },
+  "wp": {
+    "entry": "wp/plugin.php",
+    "migrations": "wp/migrations",
+    "restNamespaces": ["tovdesk-magazine/v1"],
+    "adminPages": [
+      {
+        "slug": "tovdesk-print-studio",
+        "label": "Print Studio"
+      }
+    ]
+  },
+  "astro": {
+    "routes": [
+      {
+        "path": "/print-archive",
+        "entry": "astro/pages/print-archive.astro"
+      }
+    ],
+    "nav": [
+      {
+        "label": "Print Archive",
+        "href": "/print-archive",
+        "position": "header"
+      }
+    ]
+  },
+  "settings": {
+    "schema": "settings.schema.json"
+  },
+  "subplugins": [
+    {
+      "id": "tovdesk-magazine-advertisers",
+      "name": "Recurring Print Advertisers",
+      "defaultEnabled": false,
+      "manifest": "subplugins/advertisers/plugin.json"
+    }
+  ]
+}

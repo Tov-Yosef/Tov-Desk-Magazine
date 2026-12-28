@@ -1,0 +1,28 @@
+{
+  "fields": [
+    {
+      "key": "publication_name",
+      "label": "Publication Name",
+      "type": "text",
+      "default": "Your Magazine"
+    },
+    {
+      "key": "publication_domain",
+      "label": "Publication Website URL",
+      "type": "url",
+      "default": "https://example.com"
+    },
+    {
+      "key": "editorial_email",
+      "label": "Editorial Contact Email",
+      "type": "text",
+      "default": "editor@example.com"
+    },
+    {
+      "key": "printer_credit",
+      "label": "Back Cover Printer Credit",
+      "type": "text",
+      "default": "Printed locally"
+    }
+  ]
+}

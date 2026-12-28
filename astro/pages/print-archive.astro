@@ -1,0 +1,117 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getPrintEditionArticles, getPrintIssues } from '../lib/wordpress';
+
+export const prerender = false;
+
+const allIssues = await getPrintIssues();
+const requestedIssue = Astro.url.searchParams.get('issue')?.trim();
+const currentIssue = requestedIssue || allIssues[0]?.code || '';
+const activeIssueObj = allIssues.find(i => i.code === currentIssue) || (currentIssue ? { code: currentIssue, label: `Issue ${currentIssue}`, count: 0, id: 0 } : null);
+const printArticles = currentIssue ? await getPrintEditionArticles(currentIssue) : [];
+---
+
+<Layout
+  title="Monthly Print Editions — Your Magazine"
+  description="Listing of curated physical newspaper issues and featured print articles from Your Magazine."
+>
+  <div class="max-w-5xl mx-auto py-6">
+    <div class="border-b-2 border-gray-900 pb-4 mb-8">
+      <div class="text-xs uppercase tracking-widest text-[#8b0000] font-bold">Physical Newspaper Publication</div>
+      <h1 class="font-headline text-4xl sm:text-5xl font-bold text-gray-900 mt-1">
+        Monthly Print Editions
+      </h1>
+      <p class="text-gray-600 text-sm mt-2 max-w-2xl leading-relaxed">
+        Browse articles and stories selected by our editors for each monthly physical newspaper edition.
+      </p>
+    </div>
+
+    {allIssues.length === 0 ? (
+      <div class="bg-white border border-gray-200 p-8 rounded-sm text-center text-sm text-gray-600">
+        No print issues have been published yet. Flag stories with a Print Issue in WordPress to populate this archive.
+      </div>
+    ) : (
+      <>
+        <!-- Issue Archive Switcher -->
+        <div class="mb-6 flex flex-wrap gap-1.5 border-b border-gray-200 pb-4">
+          {allIssues.map(iss => (
+            <a
+              href={`/print-archive?issue=${iss.code}`}
+              class={`text-xs font-semibold px-3 py-1.5 rounded transition ${
+                currentIssue === iss.code
+                  ? 'bg-[#1b365d] text-white shadow-sm'
+                  : 'bg-white border border-gray-300 text-gray-700 hover:bg-gray-100'
+              }`}
+            >
+              {iss.label}
+            </a>
+          ))}
+        </div>
+
+        <!-- Active Issue Banner -->
+        {activeIssueObj && (
+          <div class="bg-white border border-gray-300 p-6 rounded-sm shadow-sm mb-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="bg-[#8b0000] text-white text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded">Print Issue</span>
+                <h2 class="font-headline text-2xl font-bold text-gray-900">{activeIssueObj.label}</h2>
+              </div>
+              <p class="text-xs text-gray-500 mt-1">
+                Issue {activeIssueObj.code} • Total stories: {printArticles.length}
+              </p>
+            </div>
+          </div>
+        )}
+
+        <!-- List of Stories in the Print Run -->
+        <div class="space-y-6">
+          {printArticles.map((article, index) => (
+            <div class="bg-white border border-gray-200 p-5 rounded-sm flex flex-col md:flex-row gap-6 items-start">
+              <div class="flex items-center justify-center w-12 h-12 bg-gray-100 border border-gray-300 font-mono font-bold text-lg text-gray-700 shrink-0 rounded">
+                {String(index + 1).padStart(2, '0')}
+              </div>
+
+              <div class="flex-grow">
+                <div class="flex items-center gap-2 text-xs text-gray-500 mb-1">
+                  <span class="font-semibold text-[#1b365d] uppercase">{article.category.name}</span>
+                  <span>•</span>
+                  <a href={`/author/${article.primary_author.slug}`} class="hover:text-[#1b365d] hover:underline">
+                    By {article.primary_author.name}
+                  </a>
+                  <span>•</span>
+                  <span>Estimated {article.reading_time} min read ({Math.round(article.reading_time * 200)} words)</span>
+                </div>
+
+                <a href={`/${article.slug}`}>
+                  <h3 class="font-headline text-xl sm:text-2xl font-bold text-gray-900 hover:text-[#1b365d] transition">
+                    {article.title}
+                  </h3>
+                </a>
+
+                <p class="text-sm text-gray-600 mt-1 line-clamp-2 font-serif">
+                  {article.excerpt}
+                </p>
+              </div>
+
+              <div class="shrink-0 text-right flex flex-col items-end gap-2 w-full md:w-auto pt-2 md:pt-0 border-t md:border-t-0 border-gray-100">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded text-xs font-medium bg-emerald-50 text-emerald-800 border border-emerald-200">
+                  ● In Print Edition
+                </span>
+                <a href={`/${article.slug}`} class="text-xs font-semibold text-[#1b365d] hover:underline">
+                  Read Article →
+                </a>
+              </div>
+            </div>
+          ))}
+        </div>
+      </>
+    )}
+
+    <div class="mt-12 bg-[#fcfbf7] border border-gray-300 p-6 rounded-sm text-xs text-gray-600">
+      <h4 class="font-headline text-base font-bold text-gray-900 mb-1">About Our Physical Edition</h4>
+      <p class="leading-relaxed">
+        Your Magazine is published monthly and distributed to readers across the community. Each issue features thorough reporting on local governance, agriculture, and community affairs.
+      </p>
+    </div>
+  </div>
+</Layout>

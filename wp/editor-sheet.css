@@ -1,0 +1,95 @@
+/* Loaded inside Gutenberg's editor-canvas iframe via enqueue_block_assets */
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+html {
+  background: #060b13 !important;
+}
+
+body.editor-styles-wrapper,
+.editor-styles-wrapper {
+  background: #fcfbf7 !important;
+  color: #182230 !important;
+  max-width: 740px !important;
+  margin: 24px auto 80px !important;
+  border-radius: 16px !important;
+  border: 1px solid rgba(56, 189, 248, 0.22) !important;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.5) !important;
+  padding: 46px 54px 110px !important;
+  min-height: calc(100vh - 120px) !important;
+  box-sizing: border-box !important;
+}
+
+@media (max-width: 720px) {
+  body.editor-styles-wrapper,
+  .editor-styles-wrapper {
+    margin: 12px 8px 96px !important;
+    padding: 24px 18px 96px !important;
+    border-radius: 12px !important;
+  }
+}
+
+.editor-styles-wrapper .editor-post-title__input,
+.editor-styles-wrapper .wp-block-post-title {
+  font-family: 'Fraunces', Georgia, serif !important;
+  font-size: 38px !important;
+  line-height: 1.12 !important;
+  font-weight: 700 !important;
+  color: #0b1523 !important;
+}
+
+@media (max-width: 720px) {
+  .editor-styles-wrapper .editor-post-title__input,
+  .editor-styles-wrapper .wp-block-post-title {
+    font-size: 27px !important;
+  }
+}
+
+.editor-styles-wrapper p,
+.editor-styles-wrapper li {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 17.5px;
+  line-height: 1.78;
+  color: #1f2937;
+}
+
+.editor-styles-wrapper h2,
+.editor-styles-wrapper h3,
+.editor-styles-wrapper h4,
+.editor-styles-wrapper h5,
+.editor-styles-wrapper h6 {
+  font-family: 'Fraunces', Georgia, serif !important;
+  color: #0b1523 !important;
+}
+
+.editor-styles-wrapper figcaption,
+.editor-styles-wrapper cite,
+.editor-styles-wrapper td,
+.editor-styles-wrapper th,
+.editor-styles-wrapper details,
+.editor-styles-wrapper summary {
+  color: #1f2937 !important;
+}
+
+.editor-styles-wrapper pre,
+.editor-styles-wrapper code {
+  background: #f3ede0 !important;
+  color: #111827 !important;
+  border-radius: 4px;
+}
+
+.editor-styles-wrapper a {
+  color: #1b365d;
+}
+
+.editor-styles-wrapper blockquote.wp-block-quote {
+  border-left: 3px solid #1b365d !important;
+  padding-left: 18px !important;
+  font-family: 'Fraunces', Georgia, serif;
+  font-style: italic;
+  font-size: 20px;
+  color: #1e293b;
+}
+
+.editor-styles-wrapper .block-editor-default-block-appender__content {
+  color: #6b7280 !important;
+}

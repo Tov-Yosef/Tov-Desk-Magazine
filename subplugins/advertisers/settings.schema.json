@@ -1,0 +1,10 @@
+{
+  "fields": [
+    {
+      "key": "default_ad_size",
+      "label": "Default Ad Slot Size",
+      "type": "text",
+      "default": "quarter-page"
+    }
+  ]
+}
